@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Paid and vouch</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Geist+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#111110}a:hover{color:#3A3A37}
+button{font-family:inherit;font-feature-settings:inherit;letter-spacing:inherit}
+@keyframes plugRise{0%{transform:translateY(16px);opacity:0}100%{transform:translateY(0);opacity:1}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #2342D6; color: #111110; font-family: Inter, sans-serif; font-feature-settings: 'cv01', 'ss03'; letter-spacing: -0.01em">
+
+<div style="position: absolute; left: 20px; right: 20px; top: 22px; display: flex; justify-content: space-between; align-items: center">
+<a href="Home.dc.html" aria-label="Close" style="width: 44px; height: 44px; border-radius: 999px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+<a href="You.dc.html" style="min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 510; color: #C3CDF8; text-decoration: none">Skip vouches</a>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 84px; animation: plugRise 600ms cubic-bezier(.2,.8,.2,1)">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 510; color: #C3CDF8"><span style="width: 8px; height: 8px; border-radius: 999px; background: #F26A1B"></span>Released from Grace's held £100</span>
+<span style="display: block; margin-top: 10px; font-variant-numeric: tabular-nums; font-size: 64px; line-height: 64px; font-weight: 510; letter-spacing: -0.022em; color: #FFFFFF">£20</span>
+<span style="display: block; margin-top: 8px; font-size: 24px; line-height: 29px; font-weight: 510; letter-spacing: -0.022em; color: #A9B7F5">is on its way. <span style="color: #FFFFFF">£40 more</span> when the boxes leave on <span style="color: #FFFFFF">20 Dec.</span></span>
+<span style="display: flex; justify-content: space-between; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; color: #C3CDF8"><span>Arrives Thu 3 Dec · bank account ••41</span><span style="font-variant-numeric: tabular-nums">PLG-2817</span></span>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; top: 338px; bottom: 0; border-radius: 28px 28px 0 0; background: #EDECE8"></div>
+<span style="position: absolute; left: 177px; top: 346px; width: 36px; height: 4px; border-radius: 999px; background: #CFCDC6"></span>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 362px; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 21px; font-weight: 590; letter-spacing: -0.6px">Vouch for your crew</span>
+<span style="font-size: 13px; color: #67665F">Tap what was true. It's how neighbours decide who to trust.</span>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 418px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{people}}" as="p" hint-placeholder-count="2">
+<div style="padding: 14px; border-radius: 24px; background: #FFFFFF">
+<div style="display: flex; align-items: center; gap: 11px">
+<span style="{{p.avStyle}}">{{p.initial}}</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 590">{{p.name}}</span><span style="font-size: 12px; color: #67665F">{{p.role}}</span></span>
+<span style="font-variant-numeric: tabular-nums; font-size: 12px; color: #67665F">{{p.count}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px">
+<sc-for list="{{p.tags}}" as="t" hint-placeholder-count="4">
+<button onClick="{{t.toggle}}" aria-pressed="{{t.on}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+
+<a href="You.dc.html" style="{{ctaStyle}}">{{cta}}</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { picked: {} }; }
+renderVals() {
+const pk = this.state.picked;
+const tags = ['On time', 'Careful with stuff', 'Easy to deal with', 'Would crew again'];
+const ppl = [
+{ id: 'kemi', initial: 'K', name: 'Kemi Adeyemi', role: 'Mover · brought 40 boxes', bg: '#7B4CF0', fg: '#FFFFFF', base: 11 },
+{ id: 'grace', initial: 'G', name: 'Grace Okafor', role: 'Connector · organised the drive', bg: '#D42A64', fg: '#FFFFFF', base: 14 }
+];
+let total = 0;
+const people = ppl.map((p) => {
+const mine = tags.filter((t) => pk[p.id + t]).length;
+total += mine;
+return {
+...p,
+count: (p.base + (mine ? 1 : 0)) + ' vouches',
+avStyle: 'width: 40px; height: 40px; flex: none; border-radius: 999px; background: ' + p.bg + '; color: ' + p.fg + '; display: flex; align-items: center; justify-content: center; font-weight: 590; font-size: 15px',
+tags: tags.map((t) => {
+const on = !!pk[p.id + t];
+return {
+label: (on ? '✓ ' : '') + t,
+on,
+style: 'min-height: 36px; padding: 0 13px; border-radius: 999px; font-size: 13px; font-weight: 510; cursor: pointer; transition: background 160ms ease, color 160ms ease, transform 120ms ease; ' + (on ? 'background: #2F54EB; color: #FFFFFF; border: 1.5px solid #2F54EB;' : 'background: #F5F4F1; color: #111110; border: 1.5px solid #F5F4F1;'),
+toggle: () => this.setState({ picked: { ...pk, [p.id + t]: !on } })
+};
+})
+};
+});
+return {
+people,
+cta: total ? 'Send ' + total + (total === 1 ? ' vouch' : ' vouches') : 'Tap a few, then send',
+ctaStyle: 'position: absolute; left: 20px; right: 20px; bottom: 24px; min-height: 58px; border-radius: 999px; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 590; transition: background 200ms ease; ' + (total ? 'background: #2F54EB; color: #FFFFFF;' : 'background: #D3D1CA; color: #67665F;')
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Handover</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Geist+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#111110}a:hover{color:#3A3A37}
+button{font-family:inherit;font-feature-settings:inherit;letter-spacing:inherit}
+@keyframes plugPulse{0%{box-shadow:0 0 0 0 rgba(47,84,235,0.4)}70%{box-shadow:0 0 0 12px rgba(47,84,235,0)}100%{box-shadow:0 0 0 0 rgba(47,84,235,0)}}
+@keyframes plugRise{0%{transform:translateY(10px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes plugPop{0%{transform:scale(0.5);opacity:0}65%{transform:scale(1.1);opacity:1}100%{transform:scale(1)}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #EDECE8; color: #111110; font-family: Inter, sans-serif; font-feature-settings: 'cv01', 'ss03'; letter-spacing: -0.01em">
+
+<div style="position: absolute; left: 20px; right: 20px; top: 22px; display: flex; justify-content: space-between; align-items: center">
+<a href="Book.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 999px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<span style="display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 12px; border-radius: 999px; background: #FFFFFF; font-size: 12px; font-weight: 590"><span style="width: 7px; height: 7px; border-radius: 999px; background: #F26A1B"></span>Drop-off · Tue 1 Dec, 17:30</span>
+</div>
+
+<sc-if value="{{s0}}" hint-placeholder-val="{{true}}">
+<h1 style="position: absolute; left: 20px; right: 20px; top: 86px; margin: 0; font-weight: 510; font-size: 30px; line-height: 37px; letter-spacing: -0.022em; color: #85847E; animation: plugRise 360ms cubic-bezier(.2,.8,.2,1)"><span style="color: #111110">Kemi</span> <span style="display: inline-flex; width: 30px; height: 30px; border-radius: 999px; background: #7B4CF0; color: #FFFFFF; align-items: center; justify-content: center; font-size: 12px; font-weight: 590; letter-spacing: 0; vertical-align: -4px">K</span> is <span style="color: #111110; font-variant-numeric: tabular-nums; letter-spacing: -1.4px">4 min</span> away with <span style="color: #111110">40 boxes.</span></h1>
+</sc-if>
+<sc-if value="{{s1}}" hint-placeholder-val="{{false}}">
+<h1 style="position: absolute; left: 20px; right: 20px; top: 86px; margin: 0; font-weight: 510; font-size: 30px; line-height: 37px; letter-spacing: -0.022em; color: #85847E; animation: plugRise 360ms cubic-bezier(.2,.8,.2,1)"><span style="color: #111110">Kemi's outside.</span> Check her code matches yours.</h1>
+</sc-if>
+<sc-if value="{{s2}}" hint-placeholder-val="{{false}}">
+<h1 style="position: absolute; left: 20px; right: 20px; top: 86px; margin: 0; font-weight: 510; font-size: 30px; line-height: 37px; letter-spacing: -0.022em; color: #85847E; animation: plugRise 360ms cubic-bezier(.2,.8,.2,1)"><span style="color: #111110">Open three boxes.</span> Snap what's inside.</h1>
+</sc-if>
+<sc-if value="{{s3}}" hint-placeholder-val="{{false}}">
+<h1 style="position: absolute; left: 20px; right: 20px; top: 86px; margin: 0; font-weight: 510; font-size: 30px; line-height: 37px; letter-spacing: -0.022em; color: #85847E; animation: plugRise 360ms cubic-bezier(.2,.8,.2,1)"><span style="color: #111110">All 40 boxes are in.</span> Your first <span style="color: #111110; font-variant-numeric: tabular-nums; letter-spacing: -1.4px">£20</span> is on its way.</h1>
+</sc-if>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 204px; height: 52px">
+<span style="position: absolute; left: 35px; right: 35px; top: 11px; height: 2px; background: #D3D1CA"></span>
+<span style="{{fillStyle}}"></span>
+<div style="position: relative; display: flex; justify-content: space-between">
+<sc-for list="{{track}}" as="t" hint-placeholder-count="4">
+<span style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 70px"><span style="{{t.dot}}"></span><span style="{{t.labelStyle}}">{{t.label}}</span></span>
+</sc-for>
+</div>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 276px; height: 440px; box-sizing: border-box; padding: 16px; border-radius: 28px; background: #FFFFFF; box-shadow: 0 22px 44px -26px rgba(17,17,16,0.3)">
+
+<sc-if value="{{s0}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 14px; animation: plugRise 360ms cubic-bezier(.2,.8,.2,1)">
+<div style="position: relative; height: 270px; border-radius: 22px; overflow: hidden; background: #F2F1EE">
+<svg width="318" height="270" viewBox="0 0 318 270" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+<g stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"><path d="M-10 60H330M-10 170H330M70 -10V280M210 -10V280M140 170L260 280"></path></g>
+<g stroke="#E6E4DF" stroke-width="5"><path d="M-10 110H330M-10 228H330M30 -10V280M290 -10V280"></path></g>
+<path d="M70 250V170H210V60" fill="none" stroke="#111110" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"></path>
+</svg>
+<span style="position: absolute; left: 58px; top: 176px; width: 24px; height: 24px; box-sizing: border-box; border-radius: 999px; background: #2F54EB; border: 4px solid #FFFFFF; animation: plugPulse 1.8s ease-out infinite"></span>
+<span style="position: absolute; left: 194px; top: 22px; width: 32px; height: 32px; border-radius: 999px 999px 999px 4px; transform: rotate(-45deg); background: #2F54EB; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 999px; background: #F26A1B"></span></span>
+<span style="position: absolute; left: 12px; top: 12px; min-height: 30px; padding: 0 11px; display: flex; align-items: center; border-radius: 999px; background: #FFFFFF; font-size: 12px; font-weight: 510; color: #3A3A37">Bellenden Road</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-variant-numeric: tabular-nums; font-size: 28px; font-weight: 510; letter-spacing: -0.022em">17:34</span><span style="font-size: 12px; color: #67665F">Arriving · white van · 0.6 mi</span></span>
+<button aria-label="Message Kemi" style="width: 48px; height: 48px; border: none; border-radius: 999px; background: #F5F4F1; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18.5V6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9z"></path></svg></button>
+<button aria-label="Call Kemi through Plug" style="width: 48px; height: 48px; border: none; border-radius: 999px; background: #F5F4F1; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"></path></svg></button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{s1}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 22px; animation: plugRise 360ms cubic-bezier(.2,.8,.2,1)">
+<span style="font-size: 13px; font-weight: 510; letter-spacing: -0.01em; color: #67665F">Your handover code</span>
+<div style="display: flex; gap: 10px">
+<span style="width: 62px; height: 80px; border-radius: 18px; background: #F5F4F1; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 40px; font-weight: 510">4</span>
+<span style="width: 62px; height: 80px; border-radius: 18px; background: #F5F4F1; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 40px; font-weight: 510">8</span>
+<span style="width: 62px; height: 80px; border-radius: 18px; background: #F5F4F1; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 40px; font-weight: 510">1</span>
+<span style="width: 62px; height: 80px; border-radius: 18px; background: #F5F4F1; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 40px; font-weight: 510">7</span>
+</div>
+<p style="margin: 0; max-width: 270px; text-align: center; font-size: 15px; line-height: 22px; color: #67665F">Ask Kemi to read hers out first. If it matches, she's who Plug says she is.</p>
+<div style="width: 100%; display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 14px; box-sizing: border-box; border-radius: 20px; background: #F5F4F1">
+<span style="width: 40px; height: 40px; border-radius: 999px; background: #7B4CF0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 590">K</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 14px; font-weight: 590">Kemi Adeyemi</span><span style="font-size: 12px; color: #67665F">ID checked · 11 vouches · 7 crews</span></span>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7 3v5.5c0 4.5-3 7.5-7 8.5-4-1-7-4-7-8.5V6.5z"></path><path d="M9 12l2 2 4-4"></path></svg>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{s2}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 12px; animation: plugRise 360ms cubic-bezier(.2,.8,.2,1)">
+<span style="display: flex; flex-direction: column; gap: 2px; padding: 2px 2px 0"><span style="font-size: 17px; font-weight: 590">Check it's what Grace said</span><span style="font-size: 13px; line-height: 18px; color: #67665F">Photos go to the crew and stay on the record.</span></span>
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; background: #F5F4F1">
+<span style="width: 30px; height: 30px; flex: none; border-radius: 999px; background: #D42A64; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 590">G</span>
+<span style="flex: 1; font-size: 13px; color: #67665F">Grace declared</span>
+<span style="min-height: 28px; padding: 0 10px; display: flex; align-items: center; border-radius: 999px; background: #FFFFFF; font-size: 12px; font-weight: 590">New toys, wrapped</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{photos}}" as="ph" hint-placeholder-count="3">
+<button onClick="{{ph.take}}" aria-label="{{ph.aria}}" style="{{ph.style}}">
+<sc-if value="{{ph.empty}}" hint-placeholder-val="{{true}}"><span style="display: flex; flex-direction: column; align-items: center; gap: 6px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2F54EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.2"></circle></svg><span style="font-size: 11px; font-weight: 590; color: #3A3A37">{{ph.label}}</span></span></sc-if>
+<sc-if value="{{ph.full}}" hint-placeholder-val="{{false}}"><span style="position: absolute; inset: 0; display: block; background: #23242B; animation: plugPop 380ms cubic-bezier(.2,.8,.2,1)">
+<span style="position: absolute; left: 24%; bottom: 40%; width: 26px; height: 26px; border-radius: 999px; background: #D42A64"></span>
+<span style="position: absolute; left: 50%; bottom: 43%; width: 20px; height: 20px; border-radius: 5px; background: #2F54EB; transform: rotate(14deg)"></span>
+<span style="position: absolute; left: 38%; bottom: 47%; width: 14px; height: 14px; border-radius: 999px; background: #F26A1B"></span>
+<span style="position: absolute; left: 62%; bottom: 38%; width: 12px; height: 24px; border-radius: 6px; background: #0F7A55; transform: rotate(-12deg)"></span>
+<span style="position: absolute; left: 2%; bottom: 44%; width: 46%; height: 10%; border-radius: 2px; background: #8F6640; transform: rotate(-22deg); transform-origin: right bottom"></span>
+<span style="position: absolute; right: 2%; bottom: 44%; width: 46%; height: 10%; border-radius: 2px; background: #8F6640; transform: rotate(22deg); transform-origin: left bottom"></span>
+<span style="position: absolute; left: 10%; right: 10%; bottom: 0; height: 46%; border-radius: 3px 3px 0 0; background: #A87B4F"></span>
+<span style="position: absolute; left: 10%; right: 10%; bottom: 30%; height: 3px; background: rgba(255,255,255,0.35)"></span>
+<span style="position: absolute; left: 8px; top: 8px; min-height: 20px; padding: 0 7px; display: flex; align-items: center; border-radius: 999px; background: rgba(255,255,255,0.92); font-size: 10px; font-weight: 590; color: #111110">{{ph.label}}</span>
+<span style="position: absolute; right: 8px; top: 8px; width: 20px; height: 20px; border-radius: 999px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></span></sc-if>
+</button>
+</sc-for>
+</div>
+<button onClick="{{toggleMatch}}" role="checkbox" aria-checked="{{match}}" style="{{matchStyle}}">
+<span style="{{matchBox}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 14px; font-weight: 590">Matches what Grace declared</span><span style="font-size: 12px; color: #67665F">Toys only. Nothing sealed, nothing banned.</span></span>
+</button>
+<span style="display: flex; gap: 7px; padding: 0 2px; font-size: 12px; line-height: 17px; color: #67665F"><span style="width: 7px; height: 7px; flex: none; margin-top: 5px; border-radius: 999px; background: #F26A1B"></span><span>Something else inside? Don't take it. Tap the warning and Plug holds the money.</span></span>
+</div>
+</sc-if>
+
+<sc-if value="{{s3}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 6px; animation: plugRise 360ms cubic-bezier(.2,.8,.2,1)">
+<span style="font-size: 17px; font-weight: 590; padding: 0 2px 8px">Handover done at 17:52</span>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 56px; border-top: 1px solid #F0EFEC"><span style="width: 30px; height: 30px; border-radius: 999px; background: #2F54EB; display: flex; align-items: center; justify-content: center; animation: plugPop 400ms cubic-bezier(.2,.8,.2,1)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; font-size: 15px">Codes matched</span><span style="font-variant-numeric: tabular-nums; font-size: 13px; color: #67665F">17:36</span></div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 56px; border-top: 1px solid #F0EFEC"><span style="width: 30px; height: 30px; border-radius: 999px; background: #2F54EB; display: flex; align-items: center; justify-content: center; animation: plugPop 400ms 120ms cubic-bezier(.2,.8,.2,1) both"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; font-size: 15px">Contents match, photos sent</span><span style="font-variant-numeric: tabular-nums; font-size: 13px; color: #67665F">{{photoCount}}</span></div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 56px; border-top: 1px solid #F0EFEC"><span style="width: 30px; height: 30px; border-radius: 999px; background: #2F54EB; display: flex; align-items: center; justify-content: center; animation: plugPop 400ms 240ms cubic-bezier(.2,.8,.2,1) both"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; font-size: 15px">Kemi paid for the van</span><span style="font-variant-numeric: tabular-nums; font-size: 13px; color: #67665F">£40</span></div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 56px; border-top: 1px solid #F0EFEC"><span style="width: 30px; height: 30px; box-sizing: border-box; border-radius: 999px; border: 2px solid #F26A1B; display: flex; align-items: center; justify-content: center"><span style="width: 8px; height: 8px; border-radius: 999px; background: #F26A1B"></span></span><span style="flex: 1; font-size: 15px">Your £20 is on its way</span><span style="font-variant-numeric: tabular-nums; font-size: 13px; color: #67665F">£20</span></div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 56px; border-top: 1px solid #F0EFEC"><span style="width: 30px; height: 30px; box-sizing: border-box; border-radius: 999px; border: 1.5px dashed #BDBBB4"></span><span style="flex: 1; font-size: 15px; color: #67665F">Collection, Sun 20 Dec</span><span style="font-variant-numeric: tabular-nums; font-size: 13px; color: #67665F">£40</span></div>
+</div>
+</sc-if>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; bottom: 24px; display: flex; gap: 10px">
+<button aria-label="Report a problem" style="width: 58px; height: 58px; flex: none; border: none; border-radius: 999px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l9 16H3z"></path><path d="M12 10v4M12 17h.01"></path></svg></button>
+<sc-if value="{{notLast}}" hint-placeholder-val="{{true}}">
+<button onClick="{{next}}" style="{{nextStyle}}">{{nextLabel}}</button>
+</sc-if>
+<sc-if value="{{s3}}" hint-placeholder-val="{{false}}">
+<a href="Done.dc.html" style="flex: 1; min-height: 58px; border-radius: 999px; background: #2F54EB; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 590; box-shadow: 0 12px 24px -12px rgba(47,84,235,0.75), inset 0 1px 0 rgba(255,255,255,0.18)">See what you've earned<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { step: 0, photos: {}, match: false }; }
+renderVals() {
+const s = this.state;
+const st = s.step;
+const labels = ['On the way', 'Arrived', 'Checked', 'Done'];
+const nPhotos = Object.keys(s.photos).filter((k) => s.photos[k]).length;
+const canNext = st !== 2 || (nPhotos > 0 && s.match);
+const nexts = ['Kemi’s here', 'Codes match', !nPhotos ? 'Snap inside a box first' : (!s.match ? 'Tick the check first' : 'Checked, boxes go in')];
+return {
+s0: st === 0, s1: st === 1, s2: st === 2, s3: st === 3,
+notLast: st < 3,
+fillStyle: 'position: absolute; left: 35px; top: 11px; height: 2px; background: #2F54EB; transition: width 520ms cubic-bezier(.2,.8,.2,1); width: ' + Math.round(st / 3 * 280) + 'px',
+track: labels.map((l, i) => ({
+label: l,
+dot: 'width: 24px; height: 24px; box-sizing: border-box; border-radius: 999px; transition: background 260ms ease, border-color 260ms ease, transform 260ms ease; ' + (i < st ? 'background: #2F54EB; border: 2px solid #2F54EB;' : (i === st ? 'background: #FFFFFF; border: 7px solid #2F54EB; transform: scale(1.08);' : 'background: #EDECE8; border: 2px solid #BDBBB4;')),
+labelStyle: 'font-size: 11px; white-space: nowrap; font-weight: ' + (i === st ? 590 : 510) + '; color: ' + (i <= st ? '#111110' : '#85847E')
+})),
+photos: [0, 1, 2].map((i) => {
+const full = !!s.photos[i];
+return {
+empty: !full,
+full,
+label: 'Box ' + (i + 1),
+aria: full ? 'Inside of box ' + (i + 1) + ' photographed, tap to retake' : 'Photograph inside box ' + (i + 1),
+style: 'position: relative; height: 116px; overflow: hidden; border-radius: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; ' + (full ? 'border: none; background: #23242B;' : 'border: 1.5px dashed #A9B7F5; background: #F2F4FF;'),
+take: () => this.setState({ photos: { ...s.photos, [i]: !full } })
+};
+}),
+photoCount: nPhotos + (nPhotos === 1 ? ' photo' : ' photos'),
+match: s.match,
+toggleMatch: () => this.setState({ match: !s.match }),
+matchStyle: 'width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px; box-sizing: border-box; border-radius: 18px; text-align: left; color: #111110; cursor: pointer; transition: background 200ms ease, border-color 200ms ease; ' + (s.match ? 'background: #E3F4EC; border: 1.5px solid #0F7A55;' : 'background: #FFFFFF; border: 1.5px solid #D3D1CA;'),
+matchBox: 'width: 26px; height: 26px; flex: none; box-sizing: border-box; border-radius: 8px; display: flex; align-items: center; justify-content: center; transition: background 200ms ease; ' + (s.match ? 'background: #0F7A55; border: none;' : 'background: #FFFFFF; border: 2px solid #BDBBB4;'),
+nextLabel: nexts[st] || '',
+nextStyle: 'flex: 1; min-height: 58px; border: none; border-radius: 999px; font-size: 16px; font-weight: 590; transition: background 200ms ease; ' + (canNext ? 'background: #2F54EB; color: #FFFFFF; cursor: pointer; box-shadow: 0 12px 24px -12px rgba(47,84,235,0.75), inset 0 1px 0 rgba(255,255,255,0.18);' : 'background: #D3D1CA; color: #67665F; cursor: not-allowed;'),
+next: () => { if (canNext && st < 3) this.setState({ step: st + 1 }); }
+};
+}
+}
+</script>
+</body>
+</html>

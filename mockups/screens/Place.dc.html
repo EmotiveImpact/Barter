@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Find your place</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Geist+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#111110}a:hover{color:#3A3A37}
+button{font-family:inherit;font-feature-settings:inherit;letter-spacing:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #EDECE8; color: #111110; font-family: Inter, sans-serif; font-feature-settings: 'cv01', 'ss03'; letter-spacing: -0.01em">
+
+<div style="position: absolute; left: 20px; right: 20px; top: 24px; display: flex; justify-content: space-between; align-items: center">
+<a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 999px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<span style="display: flex; gap: 5px" aria-label="Step 1 of 3"><span style="width: 26px; height: 4px; border-radius: 999px; background: #2F54EB"></span><span style="width: 26px; height: 4px; border-radius: 999px; background: #D3D1CA"></span><span style="width: 26px; height: 4px; border-radius: 999px; background: #D3D1CA"></span></span>
+<a href="Home.dc.html" style="min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: flex-end; font-size: 14px; font-weight: 510; color: #67665F; text-decoration: none">Skip</a>
+</div>
+
+<h1 style="position: absolute; left: 20px; right: 20px; top: 88px; margin: 0; font-weight: 510; font-size: 33px; line-height: 36px; letter-spacing: -0.022em">What have you got <span style="color: #85847E">to hand?</span></h1>
+<p style="position: absolute; left: 20px; right: 20px; top: 172px; margin: 0; font-size: 15px; line-height: 21px; color: #67665F">Tap anything that's yours. Most people pick three, and none of it is shown without your say-so.</p>
+
+<div style="position: absolute; left: 57px; top: 282px; width: 276px; height: 276px; box-sizing: border-box; border-radius: 999px; border: 1.5px dashed #D3D1CA"></div>
+
+<div style="position: absolute; left: 131px; top: 356px; width: 128px; height: 128px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 18px 40px -16px rgba(17,17,16,0.28); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+<span style="width: 38px; height: 38px; border-radius: 999px; background: #0F7A55; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 590; font-size: 15px; margin-bottom: 4px">E</span>
+<span style="font-size: 11px; font-weight: 510; color: #67665F">{{leanLabel}}</span>
+<span style="font-size: 19px; font-weight: 590; letter-spacing: -0.5px; transition: opacity 200ms ease">{{lead}}</span>
+</div>
+
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="8">
+<button onClick="{{t.toggle}}" aria-pressed="{{t.on}}" aria-label="{{t.aria}}" style="{{t.style}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{t.ink}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>
+<span style="display: flex; flex-direction: column; align-items: flex-start; gap: 1px">
+<span style="font-size: 14px; font-weight: 590; letter-spacing: -0.2px">{{t.label}}</span>
+<span style="{{t.subStyle}}">{{t.sub}}</span>
+</span>
+<span style="{{t.dotStyle}}"></span>
+</button>
+</sc-for>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 622px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 510; letter-spacing: -0.01em; color: #67665F">Your mix</span>
+<div style="display: flex; gap: 8px; align-items: flex-end; height: 34px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="5">
+<span style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 34px"><span style="{{b.style}}"></span></span>
+</sc-for>
+</div>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="5">
+<span style="{{b.labelStyle}}">{{b.name}}</span>
+</sc-for>
+</div>
+</div>
+
+<a href="Card.dc.html" style="{{ctaStyle}}">{{cta}}</a>
+<span style="position: absolute; left: 20px; right: 20px; top: 792px; text-align: center; font-size: 12px; color: #67665F">You can change these any time from your profile</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { picked: { space: true, daytime: true, evenings: true } }; }
+renderVals() {
+const p = this.state.picked;
+const items = [
+{ id: 'space', label: 'Space', sub: 'Garage, loft, room', cx: 195, cy: 282, rot: -4, d: 'M3 10l9-6 9 6v10H3zM7 20v-7h10v7M7 16h10', w: { Holder: 3 } },
+{ id: 'wheels', label: 'Wheels', sub: 'Car, van, bike', cx: 293, cy: 322, rot: 3, d: 'M3 7h11v9H3zM14 10h4l3 3v3h-7M5.2 17.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M15.2 17.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0', w: { Mover: 3 } },
+{ id: 'daytime', label: 'In by day', sub: 'Home 9 to 5', cx: 333, cy: 420, rot: -2, d: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M12 8v4l3 2', w: { Holder: 2, Connector: 1 } },
+{ id: 'evenings', label: 'Evenings', sub: 'Free after 6', cx: 293, cy: 518, rot: 5, d: 'M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z', w: { Connector: 2, Mover: 1 } },
+{ id: 'arms', label: 'Strong arms', sub: 'Lifting, moving', cx: 195, cy: 558, rot: -3, d: 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8', w: { Mover: 2, Maker: 1 } },
+{ id: 'skill', label: 'A skill', sub: 'Fixing, cooking', cx: 97, cy: 518, rot: 2, d: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z', w: { Maker: 3 } },
+{ id: 'tools', label: 'Tools', sub: 'Drill, ladder', cx: 57, cy: 420, rot: -5, d: 'M14.5 5.5a4.5 4.5 0 0 0 4 6.3l-8.8 8.7a2 2 0 0 1-2.8-2.8l8.7-8.8a4.5 4.5 0 0 1 6.3-4l-3 3 .3 2.3 2.3.3 3-3', w: { Holder: 2, Maker: 1 } },
+{ id: 'cash', label: 'Some cash', sub: 'To back a crew', cx: 97, cy: 322, rot: 4, d: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M14.5 9.5c-.5-1-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.1 0-2-.5-2.5-1.5', w: { Backer: 3 } }
+];
+const roles = ['Holder', 'Mover', 'Maker', 'Connector', 'Backer'];
+const score = { Holder: 0, Mover: 0, Maker: 0, Connector: 0, Backer: 0 };
+let count = 0;
+items.forEach((it) => { if (p[it.id]) { count++; Object.keys(it.w).forEach((r) => { score[r] += it.w[r]; }); } });
+let lead = null;
+roles.forEach((r) => { if (score[r] > 0 && (lead === null || score[r] > score[lead])) lead = r; });
+const max = Math.max(1, ...roles.map((r) => score[r]));
+return {
+lead: lead || 'Anything',
+leanLabel: lead ? 'Leaning' : 'Pick a few',
+tiles: items.map((it) => {
+const on = !!p[it.id];
+return {
+...it,
+on,
+aria: it.label + ', ' + it.sub,
+ink: on ? '#FFFFFF' : '#111110',
+style: 'position: absolute; left: ' + (it.cx - 43) + 'px; top: ' + (it.cy - 43) + 'px; width: 86px; height: 86px; box-sizing: border-box; padding: 11px 10px 10px 11px; border: none; border-radius: 24px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; transition: transform 280ms cubic-bezier(.2,.8,.2,1), background 200ms ease, box-shadow 200ms ease; ' + (on ? 'background: #2F54EB; color: #FFFFFF; transform: rotate(0deg) scale(1.06); box-shadow: 0 14px 28px -12px rgba(17,17,16,0.5);' : 'background: #FFFFFF; color: #111110; transform: rotate(' + it.rot + 'deg) scale(1); box-shadow: 0 1px 0 rgba(17,17,16,0.04);'),
+subStyle: 'font-size: 10.5px; line-height: 13px; color: ' + (on ? '#C3CDF8' : '#67665F'),
+dotStyle: 'position: absolute; right: 10px; top: 10px; width: 8px; height: 8px; border-radius: 999px; background: #F26A1B; transition: opacity 200ms ease, transform 200ms ease; ' + (on ? 'opacity: 1; transform: scale(1);' : 'opacity: 0; transform: scale(0.4);'),
+toggle: () => this.setState({ picked: { ...p, [it.id]: !on } })
+};
+}),
+bars: roles.map((r) => {
+const s = score[r];
+const top = r === lead;
+return {
+name: r,
+style: 'display: block; width: 100%; border-radius: 6px; transition: height 320ms cubic-bezier(.2,.8,.2,1), background 200ms ease; height: ' + (6 + Math.round(28 * s / max)) + 'px; background: ' + (top ? '#111110' : (s > 0 ? '#BDBBB4' : '#DEDCD6')),
+labelStyle: 'flex: 1; text-align: center; font-size: 11px; font-weight: ' + (top ? 590 : 510) + '; color: ' + (top ? '#111110' : '#67665F')
+};
+}),
+cta: count ? 'See where I fit · ' + count + ' picked' : 'Pick at least one',
+ctaStyle: 'position: absolute; left: 20px; right: 20px; top: 722px; display: flex; align-items: center; justify-content: center; min-height: 58px; border-radius: 999px; text-decoration: none; font-weight: 590; font-size: 16px; letter-spacing: -0.2px; transition: background 200ms ease; ' + (count ? 'background: #2F54EB; color: #FFFFFF; box-shadow: 0 12px 24px -12px rgba(47,84,235,0.75), inset 0 1px 0 rgba(255,255,255,0.18);' : 'background: #D3D1CA; color: #67665F; pointer-events: none;')
+};
+}
+}
+</script>
+</body>
+</html>

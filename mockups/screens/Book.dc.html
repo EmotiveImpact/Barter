@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Book the drop-off</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Geist+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#111110}a:hover{color:#3A3A37}
+button{font-family:inherit;font-feature-settings:inherit;letter-spacing:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #2342D6; color: #111110; font-family: Inter, sans-serif; font-feature-settings: 'cv01', 'ss03'; letter-spacing: -0.01em">
+
+<svg style="position: absolute; left: 0; top: 0" width="390" height="300" viewBox="0 0 390 300" role="img" aria-label="Photo slot: your garage on Choumert Road at dusk">
+<rect x="0" y="0" width="390" height="300" fill="#2342D6"></rect>
+<rect x="0" y="70" width="140" height="200" fill="#1B33A8"></rect>
+<rect x="250" y="70" width="140" height="200" fill="#1B33A8"></rect>
+<rect x="24" y="96" width="22" height="32" rx="2" fill="#2A45C4"></rect><rect x="70" y="96" width="22" height="32" rx="2" fill="#FFF1DC" fill-opacity="0.55"></rect>
+<rect x="300" y="96" width="22" height="32" rx="2" fill="#2A45C4"></rect><rect x="344" y="96" width="22" height="32" rx="2" fill="#2A45C4"></rect>
+<rect x="140" y="104" width="110" height="166" fill="#1A2F9C"></rect>
+<rect x="152" y="128" width="86" height="142" fill="#FFF1DC" fill-opacity="0.88"></rect>
+<g stroke="#EADCC4" stroke-width="2"><path d="M152 146H238M152 164H238M152 182H238M152 200H238M152 218H238M152 236H238M152 254H238"></path></g>
+<path d="M152 270 L120 300 L270 300 L238 270 Z" fill="#FFF1DC" fill-opacity="0.12"></path>
+<rect x="0" y="268" width="390" height="32" fill="#1A2F9C"></rect>
+<path d="M20 262h66l18 -16h28l12 16v12H20z" fill="#F1EFEA"></path>
+<circle cx="44" cy="274" r="9" fill="#14151A"></circle><circle cx="116" cy="274" r="9" fill="#14151A"></circle>
+<rect x="138" y="258" width="6" height="4" rx="1" fill="#F26A1B"></rect>
+</svg>
+
+<a href="Deal.dc.html" aria-label="Back" style="position: absolute; left: 20px; top: 22px; width: 44px; height: 44px; border-radius: 999px; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<span style="position: absolute; right: 20px; top: 30px; display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 11px; border-radius: 999px; background: rgba(255,255,255,0.1); color: #E6EBFF; font-size: 12px; font-weight: 510"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E6EBFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"></path><circle cx="12" cy="10" r="2"></circle></svg>Your garage</span>
+
+<div style="position: absolute; left: 0; right: 0; top: 268px; bottom: 0; border-radius: 28px 28px 0 0; background: #FFFFFF"></div>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 290px; display: flex; justify-content: space-between; align-items: flex-end">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 30px; line-height: 32px; font-weight: 510; letter-spacing: -0.022em">Drop-off</span><span style="font-size: 14px; color: #67665F">With Kemi · Mover · brings a trolley</span></span>
+<span style="width: 46px; height: 46px; border-radius: 999px; background: #7B4CF0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 590; font-size: 17px">K</span>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 364px; display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 590">Day</span><span style="color: #67665F">Kemi is free on 4 of these</span></div>
+<div style="position: absolute; left: 20px; right: 20px; top: 390px; display: flex; gap: 7px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="5">
+<button onClick="{{d.pick}}" aria-pressed="{{d.on}}" aria-label="{{d.aria}}" style="{{d.style}}"><span style="font-size: 11px; font-weight: 510">{{d.wd}}</span><span style="font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 590">{{d.n}}</span></button>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 474px; display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 590">Time</span><span style="color: #67665F">Takes about 20 minutes</span></div>
+<div style="position: absolute; left: 20px; right: 20px; top: 496px; height: 170px; display: flex; flex-direction: column; align-items: center">
+<span style="position: absolute; left: 60px; right: 60px; top: 61px; height: 48px; box-sizing: border-box; border-top: 1px solid #DEDCD6; border-bottom: 1px solid #DEDCD6"></span>
+<sc-for list="{{times}}" as="t" hint-placeholder-count="5">
+<button onClick="{{t.pick}}" aria-label="{{t.aria}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 678px; display: flex; align-items: center" aria-label="{{slotAria}}">
+<span style="{{bubbleStyle}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"></rect><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"></path></svg>{{slotDay}}</span>
+<svg width="16" height="40" viewBox="0 0 16 40" aria-hidden="true" style="flex: none; display: block; margin: 0 -6px; position: relative; z-index: 1; transition: fill 220ms ease"><path style="transition: fill 220ms ease" d="M0 5.7Q8 22.3 16 5.7V34.3Q8 17.7 0 34.3Z" fill="{{bubbleFill}}"></path></svg>
+<span style="{{bubbleStyle}}">{{slotStart}}</span>
+<svg width="16" height="40" viewBox="0 0 16 40" aria-hidden="true" style="flex: none; display: block; margin: 0 -6px; position: relative; z-index: 1; transition: fill 220ms ease"><path style="transition: fill 220ms ease" d="M0 5.7Q8 22.3 16 5.7V34.3Q8 17.7 0 34.3Z" fill="{{bubbleFill}}"></path></svg>
+<span style="{{bubbleStyle}}">{{slotEnd}}</span>
+</div>
+<span style="position: absolute; left: 20px; right: 20px; top: 728px; font-size: 12px; line-height: 17px; color: #67665F">{{status}}</span>
+
+<div style="position: absolute; left: 20px; right: 20px; bottom: 24px; display: flex; gap: 10px">
+<sc-if value="{{notBooked}}" hint-placeholder-val="{{true}}">
+<a href="Crew.dc.html" style="flex: 1; min-height: 58px; box-sizing: border-box; border: 1.5px solid #DEDCD6; border-radius: 999px; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px; font-weight: 590">Cancel</a>
+<button onClick="{{confirm}}" style="flex: 1.7; min-height: 58px; border: none; border-radius: 999px; background: #2F54EB; color: #FFFFFF; font-size: 16px; font-weight: 590; cursor: pointer; box-shadow: 0 12px 24px -12px rgba(47,84,235,0.75), inset 0 1px 0 rgba(255,255,255,0.18)">{{confirmLabel}}</button>
+</sc-if>
+<sc-if value="{{booked}}" hint-placeholder-val="{{false}}">
+<button onClick="{{unbook}}" style="flex: 1; min-height: 58px; box-sizing: border-box; border: 1.5px solid #DEDCD6; border-radius: 999px; background: #FFFFFF; font-size: 16px; font-weight: 590; cursor: pointer">Change</button>
+<a href="Handover.dc.html" style="flex: 1.7; min-height: 58px; border-radius: 999px; background: #2F54EB; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 590; box-shadow: 0 12px 24px -12px rgba(47,84,235,0.75), inset 0 1px 0 rgba(255,255,255,0.18)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{bookedLabel}}</a>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { day: 0, time: 3, booked: false }; }
+renderVals() {
+const s = this.state;
+const ds = [
+{ wd: 'Tue', n: '1', long: 'Tuesday 1 December', free: true },
+{ wd: 'Wed', n: '2', long: 'Wednesday 2 December', free: true },
+{ wd: 'Thu', n: '3', long: 'Thursday 3 December', free: true },
+{ wd: 'Fri', n: '4', long: 'Friday 4 December', free: false },
+{ wd: 'Sat', n: '5', long: 'Saturday 5 December', free: true }
+];
+const ts = ['16:00', '16:30', '17:00', '17:30', '18:00', '18:30', '19:00', '19:30'];
+const day = ds[s.day];
+const sizes = { 0: 28, 1: 19, 2: 15 };
+const fades = { 0: 1, 1: 0.45, 2: 0.2 };
+const rows = [];
+for (let k = -2; k <= 2; k++) rows.push({ i: s.time + k, k });
+return {
+days: ds.map((d, i) => {
+const on = i === s.day;
+return {
+...d,
+on,
+aria: d.long + (d.free ? '' : ', Kemi is busy'),
+style: 'flex: 1; height: 62px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; transition: background 160ms ease, color 160ms ease; cursor: ' + (d.free ? 'pointer' : 'not-allowed') + '; ' + (on ? 'background: #2F54EB; color: #FFFFFF; border: none;' : (d.free ? 'background: #F5F4F1; color: #111110; border: none;' : 'background: #FFFFFF; color: #A3A29D; border: 1.5px dashed #D3D1CA; text-decoration: line-through;')),
+pick: () => { if (d.free) this.setState({ day: i, booked: false }); }
+};
+}),
+times: rows.map((r) => {
+const a = Math.abs(r.k);
+const ok = r.i >= 0 && r.i < ts.length;
+return {
+label: ok ? ts[r.i] : ' ',
+aria: ok ? 'Choose ' + ts[r.i] : 'No time here',
+style: 'position: relative; width: 100%; height: ' + (a === 0 ? 48 : (a === 1 ? 34 : 27)) + 'px; border: none; background: transparent; font-variant-numeric: tabular-nums; font-weight: ' + (a === 0 ? 590 : 510) + '; font-size: ' + sizes[a] + 'px; letter-spacing: -0.5px; color: #111110; opacity: ' + fades[a] + '; cursor: ' + (ok ? 'pointer' : 'default') + '; transition: font-size 200ms ease, opacity 200ms ease',
+pick: () => { if (ok) this.setState({ time: r.i, booked: false }); }
+};
+}),
+status: s.booked ? 'Booked. We’ll remind you both an hour before.' : 'Kemi’s van fits through the side gate. You open up.',
+notBooked: !s.booked,
+booked: s.booked,
+confirmLabel: 'Confirm ' + day.wd + ' ' + ts[s.time],
+bookedLabel: day.wd + ' ' + day.n + ' Dec, ' + ts[s.time],
+slotDay: day.wd + ' ' + day.n + ' Dec',
+slotStart: ts[s.time],
+slotEnd: (() => { const p = ts[s.time].split(':').map(Number); const e = p[0] * 60 + p[1] + 20; return String(Math.floor(e / 60)).padStart(2, '0') + ':' + String(e % 60).padStart(2, '0'); })(),
+slotAria: 'Chosen slot: ' + day.long + ', ' + ts[s.time] + ' for 20 minutes',
+bubbleFill: s.booked ? '#2F54EB' : '#F5F4F1',
+bubbleStyle: 'position: relative; z-index: 2; display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 15px; border-radius: 999px; font-size: 14px; font-weight: 590; font-variant-numeric: tabular-nums; white-space: nowrap; transition: background 220ms ease, color 220ms ease; ' + (s.booked ? 'background: #2F54EB; color: #FFFFFF;' : 'background: #F5F4F1; color: #111110;'),
+confirm: () => this.setState({ booked: true }),
+unbook: () => this.setState({ booked: false })
+};
+}
+}
+</script>
+</body>
+</html>

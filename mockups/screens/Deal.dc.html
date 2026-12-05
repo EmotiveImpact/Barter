@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Lock in the deal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Geist+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#111110}a:hover{color:#3A3A37}
+button{font-family:inherit;font-feature-settings:inherit;letter-spacing:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #EDECE8; color: #111110; font-family: Inter, sans-serif; font-feature-settings: 'cv01', 'ss03'; letter-spacing: -0.01em">
+
+<div style="position: absolute; left: 20px; right: 20px; top: 22px; display: flex; justify-content: space-between; align-items: center">
+<a href="Crew.dc.html" aria-label="Back to the crew" style="width: 44px; height: 44px; border-radius: 999px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<span style="display: flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border-radius: 999px; background: #FFFFFF; font-size: 12px; font-weight: 510; color: #3A3A37"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3A3A37" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg>Held by Plug</span>
+</div>
+
+<h1 style="position: absolute; left: 20px; right: 20px; top: 86px; margin: 0; font-weight: 510; font-size: 32px; line-height: 40px; letter-spacing: -0.022em; color: #85847E"><span style="color: #111110">Lock in</span> the <span style="display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 32px; border-radius: 10px; background: #FFFFFF; vertical-align: -4px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"></path></svg></span> <span style="color: #111110">toy drive</span> before <span style="display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 32px; border-radius: 10px; background: #FFFFFF; vertical-align: -4px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"></rect><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"></path></svg></span> <span style="color: #111110">Tuesday.</span></h1>
+<p style="position: absolute; left: 20px; right: 20px; top: 214px; margin: 0; font-size: 14px; line-height: 20px; color: #67665F">Switch any time until all three of you agree.</p>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 248px; display: flex; flex-direction: column; gap: 10px" role="radiogroup" aria-label="How you get paid">
+<sc-for list="{{options}}" as="o" hint-placeholder-count="2">
+<button onClick="{{o.pick}}" role="radio" aria-checked="{{o.on}}" style="{{o.style}}">
+<span style="{{o.radio}}"><span style="{{o.radioDot}}"></span></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="display: flex; align-items: center; gap: 8px"><span style="font-size: 17px; font-weight: 590; letter-spacing: -0.3px">{{o.title}}</span><span style="{{o.badgeStyle}}">{{o.badge}}</span></span>
+<span style="font-size: 13px; line-height: 18px; color: #67665F">{{o.sub}}</span>
+</span>
+<span style="font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 590; letter-spacing: -0.8px">{{o.price}}</span>
+</button>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 456px; box-sizing: border-box; padding: 16px 16px 6px; border-radius: 24px; background: #FFFFFF">
+<span style="display: block; font-size: 14px; font-weight: 590; margin-bottom: 10px">How the money moves</span>
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="3">
+<div style="display: flex; gap: 12px; min-height: 48px">
+<span style="display: flex; flex-direction: column; align-items: center; width: 14px; flex: none; padding-top: 4px"><span style="{{st.dot}}"></span><span style="{{st.line}}"></span></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 12px; color: #67665F">{{st.when}}</span><span style="font-size: 14px; font-weight: 510">{{st.what}}</span></span>
+<span style="font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 590; padding-top: 14px">{{st.amount}}</span>
+</div>
+</sc-for>
+</div>
+
+<p style="position: absolute; left: 20px; right: 20px; top: 666px; margin: 0; font-size: 12px; line-height: 18px; color: #67665F">Free to cancel until Mon 30 Nov, 6pm. No handover, no charge: held money goes back to Grace.</p>
+
+<a href="Book.dc.html" style="position: absolute; left: 20px; right: 20px; top: 724px; min-height: 58px; border-radius: 999px; background: #2F54EB; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 590; box-shadow: 0 12px 24px -12px rgba(47,84,235,0.75), inset 0 1px 0 rgba(255,255,255,0.18)">{{cta}}</a>
+<div style="position: absolute; left: 20px; right: 20px; top: 790px; display: flex; justify-content: space-between">
+<a href="Crew.dc.html" style="min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 510; color: #67665F; text-decoration: none">Not yet</a>
+<a href="Crew.dc.html" style="min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 510; color: #67665F; text-decoration: none">Ask the crew</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { pick: 'cash' }; }
+renderVals() {
+const p = this.state.pick;
+const opts = [
+{ id: 'cash', title: 'Cash', sub: '£20 when the boxes arrive, £40 when they leave', price: '£60', badge: '' },
+{ id: 'credits', title: 'Plug credits', sub: 'Spend on any ask, from a van run to a hamper', price: '80 cr', badge: 'Worth more' }
+];
+const cash = p === 'cash';
+const steps = cash ? [
+{ when: 'Today', what: 'Grace puts £100 into Plug', amount: '£100', done: true },
+{ when: 'Tue 1 Dec · drop-off', what: 'You get your first part', amount: '£20', done: false },
+{ when: 'Sun 20 Dec · collection', what: 'You get the rest', amount: '£40', done: false }
+] : [
+{ when: 'Today', what: 'Grace puts £100 into Plug', amount: '£100', done: true },
+{ when: 'Tue 1 Dec · drop-off', what: 'Kemi gets paid for the van', amount: '£40', done: false },
+{ when: 'Sun 20 Dec · collection', what: 'Your credits land', amount: '80 cr', done: false }
+];
+return {
+options: opts.map((o) => {
+const on = o.id === p;
+return {
+...o,
+on,
+style: 'width: 100%; display: flex; align-items: center; gap: 14px; padding: 16px; box-sizing: border-box; border-radius: 24px; background: #FFFFFF; cursor: pointer; text-align: left; color: #111110; transition: border-color 180ms ease, box-shadow 180ms ease; ' + (on ? 'border: 2px solid #2F54EB; box-shadow: 0 14px 30px -18px rgba(17,17,16,0.4);' : 'border: 2px solid transparent;'),
+radio: 'width: 22px; height: 22px; flex: none; box-sizing: border-box; border-radius: 999px; display: flex; align-items: center; justify-content: center; ' + (on ? 'border: 2px solid #2F54EB;' : 'border: 2px solid #BDBBB4;'),
+radioDot: 'width: 10px; height: 10px; border-radius: 999px; background: #2F54EB; transition: transform 180ms ease; transform: scale(' + (on ? 1 : 0) + ')',
+badgeStyle: o.badge ? 'min-height: 22px; padding: 0 8px; display: flex; align-items: center; border-radius: 999px; background: #2F54EB; color: #FFFFFF; font-size: 11px; font-weight: 590' : 'display: none'
+};
+}),
+steps: steps.map((st, i) => ({
+...st,
+dot: 'width: 10px; height: 10px; flex: none; box-sizing: border-box; border-radius: 999px; ' + (st.done ? 'background: #2F54EB;' : 'background: #FFFFFF; border: 2px solid #BDBBB4;'),
+line: i < steps.length - 1 ? 'flex: 1; width: 0; margin: 4px 0; border-left: 2px dotted #D3D1CA' : 'display: none'
+})),
+cta: cash ? 'Agree and lock in · £60' : 'Agree and lock in · 80 credits'
+};
+}
+}
+</script>
+</body>
+</html>

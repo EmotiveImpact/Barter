@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Start an ask</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Geist+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#111110}a:hover{color:#3A3A37}
+button{font-family:inherit;font-feature-settings:inherit;letter-spacing:inherit}
+@keyframes plugPop{0%{transform:scale(0.5);opacity:0}65%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #EDECE8; color: #111110; font-family: Inter, sans-serif; display: flex; flex-direction: column; padding: 22px 20px 22px">
+
+<div style="display: flex; justify-content: space-between; align-items: center">
+<a href="Home.dc.html" aria-label="Close" style="width: 44px; height: 44px; border-radius: 999px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+<span style="font-size: 15px; font-weight: 590">Start an ask</span>
+<span style="min-width: 44px; text-align: right; font-size: 13px; font-weight: 510; color: #67665F">Draft</span>
+</div>
+
+<span style="margin-top: 26px; font-size: 13px; font-weight: 510; letter-spacing: -0.01em; color: #67665F">Tap any underlined word to change it</span>
+
+<h1 style="margin: 10px 0 0; font-weight: 510; font-size: 28px; line-height: 48px; letter-spacing: -0.022em; color: #85847E">I need <button onClick="{{cycleNeed}}" aria-label="{{needAria}}" style="{{blank}}">{{need}}</button> for <button onClick="{{cycleThing}}" aria-label="{{thingAria}}" style="{{blank}}">{{thing}}</button><sc-for list="{{extrasOn}}" as="x" hint-placeholder-count="0"> and <button onClick="{{x.remove}}" aria-label="{{x.aria}}" style="{{blank}}">{{x.label}}</button></sc-for> from <button onClick="{{cycleWhen}}" aria-label="{{whenAria}}" style="{{blank}}">{{when}}</button>, and I can pay <button onClick="{{cyclePay}}" aria-label="{{payAria}}" style="{{blankMono}}">{{pay}}</button>.</h1>
+
+<div style="display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap">
+<sc-for list="{{extras}}" as="x" hint-placeholder-count="2">
+<button onClick="{{x.toggle}}" aria-pressed="{{x.on}}" style="{{x.style}}">{{x.chip}}</button>
+</sc-for>
+</div>
+
+<div style="margin-top: 22px; padding: 16px; border-radius: 24px; background: #FFFFFF">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 14px; font-weight: 590">Your crew</span><span style="font-size: 12px; color: #67665F">{{slotCount}}</span></div>
+<div style="display: flex; align-items: center; margin-top: 12px">
+<span style="position: relative; z-index: 2; width: 72px; height: 76px; flex: none; box-sizing: border-box; border-radius: 22px; background: #F5F4F1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px"><span style="width: 40px; height: 40px; border-radius: 999px; background: #0F7A55; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 590">E</span><span style="font-size: 11px; font-weight: 590">You</span></span>
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="1">
+<svg width="10" height="76" viewBox="0 0 10 76" aria-hidden="true" style="flex: none; display: block; margin: 0 -2px; position: relative; z-index: 1"><path d="M0 22Q5 32 10 22V54Q5 44 0 54Z" fill="#F5F4F1"></path></svg>
+<span style="position: relative; z-index: 2; width: 72px; height: 76px; flex: none; box-sizing: border-box; border-radius: 22px; background: #F5F4F1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; animation: plugPop 420ms cubic-bezier(.2,.8,.2,1)"><span style="width: 40px; height: 40px; box-sizing: border-box; border-radius: 999px; border: 1.5px dashed #BDBBB4; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.d}}"></path></svg></span><span style="font-size: 11px; font-weight: 510; color: #67665F">{{s.role}}</span></span>
+</sc-for>
+</div>
+<div style="height: 1px; background: #F0EFEC; margin: 14px 0 12px"></div>
+<span style="display: block; font-size: 14px; line-height: 20px; color: #67665F">{{reach}}</span>
+</div>
+
+<span style="flex: 1"></span>
+
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 16px; border-radius: 22px; background: #FFFFFF">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 590"><span style="width: 7px; height: 7px; border-radius: 999px; background: #F26A1B"></span>Breadmas boost</span><span style="font-size: 12px; line-height: 17px; color: #67665F">Top of Home for 48 hours. Free until 24 Dec, paid for by [SPONSOR].</span></span>
+<button onClick="{{toggleBoost}}" role="switch" aria-checked="{{boost}}" aria-label="Breadmas boost" style="{{switchStyle}}"><span style="{{knobStyle}}"></span></button>
+</div>
+
+<a href="Pay.dc.html" style="margin-top: 12px; min-height: 58px; border-radius: 999px; background: #2F54EB; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 590; box-shadow: 0 12px 24px -12px rgba(47,84,235,0.75), inset 0 1px 0 rgba(255,255,255,0.18)">{{cta}}</a>
+<span style="margin-top: 10px; text-align: center; font-size: 12px; color: #67665F">{{note}}</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { need: 0, thing: 0, when: 0, pay: 0, extras: {}, boost: true }; }
+renderVals() {
+const s = this.state;
+const needs = [
+{ label: 'some space', role: 'Holder', d: 'M3 10l9-6 9 6v10H3zM7 20v-7h10v7M7 16h10' },
+{ label: 'a van', role: 'Mover', d: 'M3 7h11v9H3zM14 10h4l3 3v3h-7M5.2 17.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M15.2 17.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0' },
+{ label: 'spare hands', role: 'Maker', d: 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8' }
+];
+const things = ['40 boxes', 'a sofa', '12 market stalls', 'a Christmas tree'];
+const whens = ['Tue 1 Dec', 'Sat 5 Dec', 'this weekend', 'next week'];
+const pays = ['£60', '£80', '£40', 'a swap'];
+const reachBy = { Holder: 38, Mover: 21, Maker: 17 };
+const need = needs[s.need];
+const cyc = (k, len) => () => this.setState({ [k]: (s[k] + 1) % len });
+const extraList = needs.filter((x, i) => i !== s.need);
+const active = extraList.filter((x) => s.extras[x.role]);
+const allRoles = [need].concat(active);
+const isSwap = pays[s.pay] === 'a swap';
+const blankBase = 'display: inline-flex; align-items: center; height: 42px; padding: 0 11px; margin: 0 1px; border: none; border-radius: 13px; background: #FFFFFF; color: #111110; font-size: 26px; font-weight: 590; letter-spacing: -0.9px; cursor: pointer; vertical-align: 1px; text-decoration: underline dotted #F26A1B; text-decoration-thickness: 2px; text-underline-offset: 6px; transition: transform 120ms ease;';
+const total = allRoles.map((r) => reachBy[r.role]).reduce((a, b) => a + b, 0);
+return {
+blank: blankBase + ' font-family: Inter, sans-serif;',
+blankMono: blankBase + ' font-variant-numeric: tabular-nums; font-size: 24px; letter-spacing: -1px;',
+need: need.label,
+thing: things[s.thing],
+when: whens[s.when],
+pay: pays[s.pay],
+needAria: 'What you need: ' + need.label + '. Tap to change',
+thingAria: 'What it is for: ' + things[s.thing] + '. Tap to change',
+whenAria: 'When: ' + whens[s.when] + '. Tap to change',
+payAria: 'Pay: ' + pays[s.pay] + '. Tap to change',
+cycleNeed: () => this.setState({ need: (s.need + 1) % needs.length, extras: {} }),
+cycleThing: cyc('thing', things.length),
+cycleWhen: cyc('when', whens.length),
+cyclePay: cyc('pay', pays.length),
+extrasOn: active.map((x) => ({ label: x.label, aria: 'Remove ' + x.label, remove: () => this.setState({ extras: { ...s.extras, [x.role]: false } }) })),
+extras: extraList.map((x) => {
+const on = !!s.extras[x.role];
+return {
+on,
+chip: (on ? '✓ ' : '+ ') + x.label,
+style: 'min-height: 40px; padding: 0 15px; border-radius: 999px; font-size: 14px; font-weight: 590; cursor: pointer; transition: background 160ms ease, color 160ms ease; ' + (on ? 'background: #2F54EB; color: #FFFFFF; border: 1.5px solid #2F54EB;' : 'background: transparent; color: #111110; border: 1.5px dashed #BDBBB4;'),
+toggle: () => this.setState({ extras: { ...s.extras, [x.role]: !on } })
+};
+}),
+slots: allRoles.map((r) => ({ role: r.role, d: r.d })),
+slotCount: allRoles.length === 1 ? '1 slot to fill' : allRoles.length + ' slots to fill',
+reach: 'Goes to ' + total + ' neighbours within a mile who fit: ' + allRoles.map((r) => reachBy[r.role] + ' ' + r.role + 's').join(', ') + '.',
+boost: s.boost,
+toggleBoost: () => this.setState({ boost: !s.boost }),
+switchStyle: 'position: relative; width: 52px; height: 32px; flex: none; border: none; border-radius: 999px; cursor: pointer; transition: background 200ms ease; background: ' + (s.boost ? '#111110' : '#D3D1CA'),
+knobStyle: 'position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(17,17,16,0.25); transition: transform 220ms cubic-bezier(.2,.8,.2,1); transform: translateX(' + (s.boost ? 20 : 0) + 'px)',
+cta: 'Review and pay',
+note: isSwap ? 'Settled in Plug credits when the job is done' : 'Your ' + pays[s.pay] + ' is held by Plug once someone joins, never before'
+};
+}
+}
+</script>
+</body>
+</html>

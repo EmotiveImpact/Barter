@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Store 40 boxes for the toy drive</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Geist+Mono:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#111110}a:hover{color:#3A3A37}
+button{font-family:inherit;font-feature-settings:inherit;letter-spacing:inherit}
+@keyframes plugPop{0%{transform:scale(0.5);opacity:0}65%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #EDECE8; color: #111110; font-family: Inter, sans-serif; font-feature-settings: 'cv01', 'ss03'; letter-spacing: -0.01em">
+
+<svg style="position: absolute; left: 0; top: 0" width="390" height="300" viewBox="0 0 390 300" role="img" aria-label="Photo slot: Grace's garage, door half open with boxes inside">
+<rect x="0" y="0" width="390" height="300" fill="#CFCBC3"></rect>
+<rect x="0" y="0" width="390" height="34" fill="#C3BFB6"></rect>
+<rect x="34" y="34" width="322" height="266" fill="#262624"></rect>
+<path d="M34 300 L120 168 L270 168 L356 300 Z" fill="#33322F"></path>
+<rect x="66" y="196" width="62" height="48" rx="3" fill="#B8B0A3"></rect><rect x="94" y="196" width="6" height="48" fill="#A79F92"></rect>
+<rect x="72" y="150" width="54" height="46" rx="3" fill="#C6BEB1"></rect><rect x="96" y="150" width="6" height="46" fill="#B3AB9E"></rect>
+<rect x="130" y="210" width="70" height="56" rx="3" fill="#ADA597"></rect><rect x="162" y="210" width="6" height="56" fill="#9C9486"></rect>
+<rect x="138" y="166" width="58" height="44" rx="3" fill="#BEB6A9"></rect><rect x="164" y="166" width="6" height="44" fill="#ADA597"></rect>
+<rect x="250" y="220" width="64" height="50" rx="3" fill="#B8B0A3"></rect><rect x="279" y="220" width="6" height="50" fill="#A79F92"></rect>
+<rect x="34" y="34" width="322" height="122" fill="#0F7A55"></rect>
+<g stroke="#0C6B4B" stroke-width="2"><path d="M34 56H356M34 78H356M34 100H356M34 122H356M34 144H356"></path></g>
+<rect x="34" y="150" width="322" height="6" fill="#0B5E42"></rect>
+<rect x="183" y="140" width="24" height="5" rx="2.5" fill="#CDEBDD"></rect>
+<rect x="0" y="292" width="390" height="8" fill="#B7B3AA"></rect>
+</svg>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 22px; display: flex; justify-content: space-between">
+<a href="Home.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 999px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<button onClick="{{toggleSave}}" aria-pressed="{{saved}}" aria-label="Save this ask" style="width: 44px; height: 44px; border: none; border-radius: 999px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="{{saveFill}}" stroke="#111110" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"></path></svg></button>
+</div>
+<span style="position: absolute; left: 20px; top: 222px; display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 11px; border-radius: 999px; background: rgba(27,27,26,0.72); color: #FFFFFF; font-size: 12px; font-weight: 510"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.2"></circle></svg>1 of 3 · Grace's garage</span>
+
+<div style="position: absolute; left: 0; right: 0; top: 268px; bottom: 0; border-radius: 28px 28px 0 0; background: #EDECE8"></div>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 290px; display: flex; align-items: center">
+<span style="display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 11px; border-radius: 999px; background: #FFFFFF; font-size: 12px; font-weight: 590"><span style="width: 7px; height: 7px; border-radius: 999px; background: #F26A1B"></span>Breadmas</span>
+<svg width="16" height="30" viewBox="0 0 16 30" aria-hidden="true" style="flex: none; display: block; margin: 0 -6px; position: relative; z-index: 1"><path d="M0 3.0Q8 15.0 16 3.0V27.0Q8 15.0 0 27.0Z" fill="#FFFFFF"></path></svg>
+<span style="display: flex; align-items: center; min-height: 30px; padding: 0 11px; border-radius: 999px; background: #FFFFFF; font-size: 12px; font-weight: 510; color: #3A3A37">Toys inside</span>
+<svg width="16" height="30" viewBox="0 0 16 30" aria-hidden="true" style="flex: none; display: block; margin: 0 -6px; position: relative; z-index: 1"><path d="M0 3.0Q8 15.0 16 3.0V27.0Q8 15.0 0 27.0Z" fill="#FFFFFF"></path></svg>
+<span style="display: flex; align-items: center; gap: 5px; min-height: 30px; padding: 0 11px; border-radius: 999px; background: #FFFFFF; font-size: 12px; font-weight: 590; color: #0C6B4B"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0C6B4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7 3v5.5c0 4.5-3 7.5-7 8.5-4-1-7-4-7-8.5V6.5z"></path><path d="M9 12l2 2 4-4"></path></svg>Photo-checked</span>
+</div>
+
+<h1 style="position: absolute; left: 20px; right: 20px; top: 334px; margin: 0; font-weight: 510; font-size: 29px; line-height: 32px; letter-spacing: -0.022em">Store 40 boxes <span style="color: #85847E">for the St Giles toy drive</span></h1>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 412px; display: flex; align-items: center; gap: 11px">
+<span style="width: 42px; height: 42px; border-radius: 999px; background: #D42A64; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 590; font-size: 16px">G</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 590">Grace Okafor</span><span style="font-size: 12px; color: #67665F">Connector · ID checked · 14 vouches</span></span>
+<button aria-label="Message Grace" style="width: 44px; height: 44px; border: none; border-radius: 999px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18.5V6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9z"></path></svg></button>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; top: 462px; box-sizing: border-box; padding: 16px; border-radius: 24px; background: #FFFFFF">
+<p style="margin: 0; font-size: 15px; line-height: 22px; color: #67665F">Grace needs <span style="color: #111110; font-weight: 590">dry, lockable space</span> from <span style="color: #111110; font-weight: 590">Tue 1</span> to <span style="color: #111110; font-weight: 590">Sun 20 Dec</span>. Kemi brings the boxes in her van; you keep the key.</p>
+<div style="height: 1px; background: #EDECE8; margin: 12px 0 4px"></div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 42px">
+<sc-if value="{{open}}" hint-placeholder-val="{{true}}"><span style="width: 36px; height: 36px; flex: none; box-sizing: border-box; border-radius: 999px; border: 2px solid #0F7A55; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111110" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></sc-if>
+<sc-if value="{{taken}}" hint-placeholder-val="{{false}}"><span style="width: 36px; height: 36px; flex: none; border-radius: 999px; background: #0F7A55; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 590; font-size: 14px; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #0F7A55; animation: plugPop 460ms cubic-bezier(.2,.8,.2,1)">E</span></sc-if>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 14px; font-weight: 590">Holder</span><span style="font-size: 12px; color: #67665F">{{holderLine}}</span></span>
+<span style="{{badgeStyle}}">{{badge}}</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 42px">
+<span style="width: 36px; height: 36px; flex: none; border-radius: 999px; background: #7B4CF0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 590; font-size: 14px">K</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 14px; font-weight: 590">Mover</span><span style="font-size: 12px; color: #67665F">Kemi Adeyemi · has a van</span></span>
+<span style="font-variant-numeric: tabular-nums; font-size: 12px; color: #67665F">11 vouches</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 42px">
+<span style="width: 36px; height: 36px; flex: none; border-radius: 999px; background: #D42A64; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 590; font-size: 14px">G</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 14px; font-weight: 590">Connector</span><span style="font-size: 12px; color: #67665F">Grace Okafor · organiser</span></span>
+<span style="font-variant-numeric: tabular-nums; font-size: 12px; color: #67665F">14 vouches</span>
+</div>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 128px; box-sizing: border-box; padding: 14px 20px 0; border-radius: 28px 28px 0 0; background: #FFFFFF; box-shadow: 0 -10px 30px -18px rgba(17,17,16,0.25); display: flex; flex-direction: column; gap: 12px">
+<span style="display: flex; align-items: center; gap: 7px; font-size: 12px; color: #67665F"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#67665F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg>{{heldLine}}</span>
+<div style="display: flex; gap: 10px">
+<div style="display: flex; padding: 4px; border-radius: 999px; background: #F2F1EE" role="group" aria-label="How you get paid">
+<button onClick="{{pickCash}}" aria-pressed="{{isCash}}" style="{{cashStyle}}">£60</button>
+<button onClick="{{pickCredit}}" aria-pressed="{{isCredit}}" style="{{creditStyle}}">80 cr</button>
+</div>
+<sc-if value="{{open}}" hint-placeholder-val="{{true}}">
+<button onClick="{{take}}" style="flex: 1; min-height: 56px; border: none; border-radius: 999px; background: #2F54EB; color: #FFFFFF; font-size: 16px; font-weight: 590; cursor: pointer; box-shadow: 0 12px 24px -12px rgba(47,84,235,0.75), inset 0 1px 0 rgba(255,255,255,0.18)">Take the slot</button>
+</sc-if>
+<sc-if value="{{taken}}" hint-placeholder-val="{{false}}">
+<a href="Crew.dc.html" style="flex: 1; min-height: 56px; border-radius: 999px; background: #2F54EB; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 590; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 12px 24px -12px rgba(47,84,235,0.75), inset 0 1px 0 rgba(255,255,255,0.18)">Open the crew<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</sc-if>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { pay: 'cash', taken: false, saved: false }; }
+renderVals() {
+const s = this.state;
+const cash = s.pay === 'cash';
+const seg = (on) => 'min-height: 48px; padding: 0 16px; border: none; border-radius: 999px; font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 590; cursor: pointer; transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease; ' + (on ? 'background: #FFFFFF; color: #111110; box-shadow: 0 2px 8px -2px rgba(17,17,16,0.18);' : 'background: transparent; color: #67665F;');
+return {
+open: !s.taken,
+taken: s.taken,
+holderLine: s.taken ? 'You · your garage on Choumert Road' : 'Open · your garage fits',
+badge: s.taken ? 'Yours' : 'Fits you',
+badgeStyle: 'min-height: 26px; padding: 0 10px; display: flex; align-items: center; border-radius: 999px; font-size: 12px; font-weight: 590; ' + (s.taken ? 'background: #2F54EB; color: #FFFFFF;' : 'background: #F5F4F1; color: #111110;'),
+heldLine: cash ? 'Grace’s £60 is held by Plug: £20 on drop-off, £40 on collection' : '80 credits, held by Plug, spend them on any ask',
+isCash: cash,
+isCredit: !cash,
+cashStyle: seg(cash),
+creditStyle: seg(!cash),
+pickCash: () => this.setState({ pay: 'cash' }),
+pickCredit: () => this.setState({ pay: 'credit' }),
+take: () => this.setState({ taken: true }),
+saved: s.saved,
+saveFill: s.saved ? '#111110' : 'none',
+toggleSave: () => this.setState({ saved: !s.saved })
+};
+}
+}
+</script>
+</body>
+</html>

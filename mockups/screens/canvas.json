@@ -1,0 +1,175 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Ask.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "6 Ask · who's in, what's inside",
+      "w": 390,
+      "x": 470,
+      "y": 1484
+    },
+    "Book.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "11 Book the handover",
+      "w": 390,
+      "x": 470,
+      "y": 2708
+    },
+    "Card.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "3 Your place · tap the card to flip",
+      "w": 390,
+      "x": 940,
+      "y": 260
+    },
+    "Crew.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "7 Crew room",
+      "w": 390,
+      "x": 940,
+      "y": 1484
+    },
+    "Deal.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "10 Deal · cash or credits",
+      "w": 390,
+      "x": 0,
+      "y": 2708
+    },
+    "Done.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "13 Paid and vouch",
+      "w": 390,
+      "x": 1410,
+      "y": 2708
+    },
+    "Handover.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "12 Handover · codes, then photograph inside",
+      "w": 390,
+      "x": 940,
+      "y": 2708
+    },
+    "Home.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "5 Home · take a slot or skip",
+      "w": 390,
+      "x": 0,
+      "y": 1484
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "1 Welcome · see the street before signing up",
+      "w": 390,
+      "x": 0,
+      "y": 260
+    },
+    "Pay.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "9 Review and pay · say what's inside, pick how",
+      "w": 390,
+      "x": 1880,
+      "y": 1484
+    },
+    "Place.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "2 Find your place · tap what you've got",
+      "w": 390,
+      "x": 470,
+      "y": 260
+    },
+    "Post.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "8 Start an ask · fill in the sentence",
+      "w": 390,
+      "x": 1410,
+      "y": 1484
+    },
+    "Verify.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "4 ID check · tap each step",
+      "w": 390,
+      "x": 1410,
+      "y": 260
+    },
+    "You.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "14 You · your record",
+      "w": 390,
+      "x": 1880,
+      "y": 2708
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-27T03:10:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "rowJoin",
+    "rowFind",
+    "rowDeal"
+  ],
+  "notes": {
+    "rowDeal": {
+      "kind": "title1",
+      "maxW": 2270,
+      "text": "Deal and deliver: agree, hand over, get paid, build a name",
+      "w": 240,
+      "x": 0,
+      "y": 2448
+    },
+    "rowFind": {
+      "kind": "title1",
+      "maxW": 2270,
+      "text": "Find and form: spot an ask, take a slot, or start one and pay",
+      "w": 240,
+      "x": 0,
+      "y": 1224
+    },
+    "rowJoin": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "Join: see the street, find your place, prove it's you",
+      "w": 240,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Place.dc.html",
+    "Card.dc.html",
+    "Verify.dc.html",
+    "Home.dc.html",
+    "Ask.dc.html",
+    "Crew.dc.html",
+    "Post.dc.html",
+    "Pay.dc.html",
+    "Deal.dc.html",
+    "Book.dc.html",
+    "Handover.dc.html",
+    "Done.dc.html",
+    "You.dc.html"
+  ],
+  "pages": [],
+  "title": "Plug: the app"
+}
